@@ -20,3 +20,6 @@ data['Age'].fillna(data['Age'].median(), inplace=True)
 #fill missing embarked with common value
 data['Embarked'].fillna(data['Embarked'].mode()[0], inplace=True)
 
+encoder=LabelEncoder()
+data['Sex']=encoder.fit_transform(data['Sex'])
+data['Embarked']=encoder.fit_transform(data['Embarked'])
