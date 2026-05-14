@@ -1,6 +1,10 @@
 import pandas as pd
 import numpy as np
+
 from sklearn.preprocessing import LabelEncoder
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+from sklearn.linear_model import LogisticRegression
 # Import titanic.csv
 
 print("Pandas version:", pd.__version__)
@@ -25,5 +29,9 @@ data['Sex']=encoder.fit_transform(data['Sex'])
 data['Embarked']=encoder.fit_transform(data['Embarked' ])
 
 #drop survived column
-X=data.drop('Survived', axis=1)
+x=data.drop('Survived', axis=1)
 y=data['Survived']
+
+#train test split
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
+
