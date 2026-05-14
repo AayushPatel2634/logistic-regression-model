@@ -23,3 +23,7 @@ data['Embarked'].fillna(data['Embarked'].mode()[0], inplace=True)
 encoder=LabelEncoder()
 data['Sex']=encoder.fit_transform(data['Sex'])
 data['Embarked']=encoder.fit_transform(data['Embarked' ])
+
+#drop survived column
+X=data.drop('Survived', axis=1)
+y=data['Survived']
